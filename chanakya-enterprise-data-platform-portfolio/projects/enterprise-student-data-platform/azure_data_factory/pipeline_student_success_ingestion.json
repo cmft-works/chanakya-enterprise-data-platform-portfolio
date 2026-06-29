@@ -1,0 +1,55 @@
+{
+  "name": "pl_student_success_daily_ingestion",
+  "properties": {
+    "description": "Public-safe ADF pipeline pattern for daily student analytics ingestion.",
+    "activities": [
+      {
+        "name": "Copy_Banner_Students_To_Lake",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 2
+        },
+        "typeProperties": {
+          "source": {
+            "type": "OracleSource"
+          },
+          "sink": {
+            "type": "DelimitedTextSink"
+          }
+        }
+      },
+      {
+        "name": "Run_Data_Quality_Notebook",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "Copy_Banner_Students_To_Lake",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "notebookPath": "/Shared/student_success/quality_checks"
+        }
+      },
+      {
+        "name": "Refresh_Gold_Mart",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "Run_Data_Quality_Notebook",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "storedProcedureName": "analytics.usp_refresh_student_success_mart"
+        }
+      }
+    ]
+  }
+}

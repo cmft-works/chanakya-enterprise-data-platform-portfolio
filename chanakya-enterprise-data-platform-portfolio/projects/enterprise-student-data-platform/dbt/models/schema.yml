@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: STUDENT_ANALYTICS
+    schema: BRONZE
+    tables:
+      - name: students_raw
+      - name: canvas_scores_raw
+
+models:
+  - name: stg_students
+    columns:
+      - name: student_id
+        tests:
+          - not_null
+          - unique
+      - name: gpa
+        tests:
+          - not_null
+  - name: fct_student_success
+    columns:
+      - name: student_id
+        tests:
+          - not_null
+          - unique
+      - name: risk_band
+        tests:
+          - accepted_values:
+              values: ['HIGH', 'MEDIUM', 'NORMAL']

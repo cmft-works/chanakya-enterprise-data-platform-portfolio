@@ -1,0 +1,2 @@
+source_rows,target_rows,missing_in_target,extra_in_target,field_mismatches
+5,5,1,1,2

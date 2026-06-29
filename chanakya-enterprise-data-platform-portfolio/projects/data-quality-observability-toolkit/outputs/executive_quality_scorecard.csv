@@ -1,0 +1,2 @@
+dataset,quality_score,total_checks,failed_checks,high_severity_failures,publish_decision
+customers_source,100.0,8,0,0,APPROVED

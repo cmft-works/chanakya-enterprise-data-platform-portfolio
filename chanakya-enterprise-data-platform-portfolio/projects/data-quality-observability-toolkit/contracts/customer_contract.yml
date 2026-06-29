@@ -1,0 +1,15 @@
+dataset: customers
+primary_key: customer_id
+columns:
+  customer_id:
+    nullable: false
+    unique: true
+  email:
+    nullable: false
+  status:
+    nullable: false
+    accepted_values: ["ACTIVE", "INACTIVE", "SUSPENDED"]
+  balance:
+    nullable: false
+    min: 0
+    max: 100000

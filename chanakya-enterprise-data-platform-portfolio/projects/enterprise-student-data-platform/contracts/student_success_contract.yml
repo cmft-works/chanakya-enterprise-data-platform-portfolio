@@ -1,0 +1,36 @@
+version: 1
+owner: analytics_engineering
+domain: higher_education_student_success
+datasets:
+  students:
+    primary_key: student_id
+    required_columns:
+      - student_id
+      - term_code
+      - student_status
+      - major
+      - student_level
+      - gpa
+      - sap_status
+    rules:
+      - column: student_id
+        check: not_null
+      - column: student_id
+        check: unique
+      - column: gpa
+        check: range
+        min: 0
+        max: 4
+  canvas_scores:
+    primary_key:
+      - student_id
+      - course_id
+    required_columns:
+      - student_id
+      - course_id
+      - current_score
+    rules:
+      - column: current_score
+        check: range
+        min: 0
+        max: 100

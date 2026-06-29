@@ -1,0 +1,3 @@
+customer_id,column,source_value,target_value
+1003,email,noah@example.com,noah.davis@example.com
+1005,balance,88.2,99.2

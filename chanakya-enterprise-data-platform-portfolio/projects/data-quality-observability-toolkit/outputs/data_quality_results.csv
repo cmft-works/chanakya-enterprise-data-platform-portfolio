@@ -1,0 +1,9 @@
+column,check_name,status,severity,failure_count,notes
+customer_id,not_null,PASS,INFO,0,
+customer_id,unique,PASS,INFO,0,
+email,not_null,PASS,INFO,0,
+status,not_null,PASS,INFO,0,
+status,accepted_values,PASS,INFO,0,
+balance,not_null,PASS,INFO,0,
+balance,min_value,PASS,INFO,0,
+balance,max_value,PASS,INFO,0,

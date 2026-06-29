@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "H1B Job Intelligence",
+  "version": "0.2.0",
+  "description": "Analyze visible job description text for sponsorship and work authorization signals.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
