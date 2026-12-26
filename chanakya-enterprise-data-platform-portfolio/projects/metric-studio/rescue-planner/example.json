@@ -1,0 +1,12 @@
+{
+  "donors": [{"id":"Orchard","kg":80},{"id":"Market","kg":60},{"id":"Bakery","kg":40}],
+  "pantries": [{"id":"North","capacity":75},{"id":"East","capacity":70},{"id":"South","capacity":25}],
+  "routes": [
+    {"from":"Orchard","to":"North","cost":2},
+    {"from":"Orchard","to":"East","cost":3},
+    {"from":"Market","to":"North","cost":3},
+    {"from":"Market","to":"East","cost":8},
+    {"from":"Bakery","to":"East","cost":2,"limit":20},
+    {"from":"Bakery","to":"South","cost":4}
+  ]
+}

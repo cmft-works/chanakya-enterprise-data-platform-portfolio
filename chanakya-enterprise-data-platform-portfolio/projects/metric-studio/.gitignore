@@ -1,0 +1,7 @@
+*.zip
+*.pbix
+*.env
+.env*
+**/.pbi/
+node_modules/
+.DS_Store
